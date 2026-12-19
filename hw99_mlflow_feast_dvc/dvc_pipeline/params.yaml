@@ -1,0 +1,6 @@
+# Параметры подготовки данных — справочно. Выданный common/prepare_fraud_dataset.py
+# не принимает их из CLI (зашиты в скрипте), поэтому dvc.yaml на них не ссылается:
+# изменить их можно только правкой скрипта, а это изменение dvc repro отследит через deps.
+preprocess:
+  random_seed: 42             # prepare_fraud_dataset(..., random_seed=42): генерация метки is_fraud
+  test_split_date: '2018-01-01'  # train: заказы до 2018 года, test: 2018 год

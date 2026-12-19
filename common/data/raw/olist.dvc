@@ -1,0 +1,6 @@
+outs:
+- md5: f327dfc3c141636e09b29c7fe329ca73.dir
+  size: 50458829
+  nfiles: 6
+  hash: md5
+  path: olist

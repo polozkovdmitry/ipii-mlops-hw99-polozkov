@@ -1,0 +1,29 @@
+stages:
+  # Сырые CSV Olist (DVC: common/data/raw/olist.dvc) -> train/test parquet.
+  # Скрипт — выданный common/prepare_fraud_dataset.py без изменений:
+  # seed разметки (42) и граница train/test (2018-01-01) зашиты в нём, см. params.yaml.
+  preprocess:
+    cmd: >-
+      python ../../common/prepare_fraud_dataset.py
+      --data-dir ../../common/data/raw/olist
+      --output-dir ../../common/data
+    deps:
+      - ../../common/prepare_fraud_dataset.py
+      - ../../common/data/raw/olist
+    outs:
+      - ../../common/data/train_fraud.parquet
+      - ../../common/data/test_fraud.parquet
+
+  # Офлайн-источник Feast (FileSource): customer_id, event_timestamp, признаки модели
+  customer_features:
+    cmd: >-
+      python ../feature_store/build_customer_features.py
+      --input-dir ../../common/data
+      --output ../feature_store/data/customer_features.parquet
+    deps:
+      - ../feature_store/build_customer_features.py
+      - ../training/model_features.py
+      - ../../common/data/train_fraud.parquet
+      - ../../common/data/test_fraud.parquet
+    outs:
+      - ../feature_store/data/customer_features.parquet

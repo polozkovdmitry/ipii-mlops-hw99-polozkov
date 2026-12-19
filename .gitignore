@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# MLflow / Feast локальные артефакты
+mlruns/
+mlartifacts/
+mlflow.db
+catboost_info/
+hw99_mlflow_feast_dvc/feature_store/data/registry.db
+hw99_mlflow_feast_dvc/feature_store/data/online_store.db
+
+# Данные версионируются через DVC (*.dvc, dvc.lock), сами файлы — не в git
+common/data/raw/olist/
+
+# Самодельный common, собранный до того, как выдали оригинальный (не используется)
+common_depr/

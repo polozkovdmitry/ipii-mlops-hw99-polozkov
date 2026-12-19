@@ -1,0 +1,49 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python ../../common/prepare_fraud_dataset.py --data-dir 
+      ../../common/data/raw/olist --output-dir ../../common/data
+    deps:
+    - path: ../../common/data/raw/olist
+      hash: md5
+      md5: f327dfc3c141636e09b29c7fe329ca73.dir
+      size: 50458829
+      nfiles: 6
+    - path: ../../common/prepare_fraud_dataset.py
+      hash: md5
+      md5: 14ff8c4a2755ed52d05bd1b4c79be317
+      size: 9170
+    outs:
+    - path: ../../common/data/test_fraud.parquet
+      hash: md5
+      md5: b67ee1c056ffd778ecdcde829c8212a2
+      size: 7002780
+    - path: ../../common/data/train_fraud.parquet
+      hash: md5
+      md5: 6ae64678e991c2612dad5e43264a14d8
+      size: 5835570
+  customer_features:
+    cmd: python ../feature_store/build_customer_features.py --input-dir 
+      ../../common/data --output ../feature_store/data/customer_features.parquet
+    deps:
+    - path: ../../common/data/test_fraud.parquet
+      hash: md5
+      md5: b67ee1c056ffd778ecdcde829c8212a2
+      size: 7002780
+    - path: ../../common/data/train_fraud.parquet
+      hash: md5
+      md5: 6ae64678e991c2612dad5e43264a14d8
+      size: 5835570
+    - path: ../feature_store/build_customer_features.py
+      hash: md5
+      md5: 393414bf454c0735f353adbb8271446e
+      size: 2311
+    - path: ../training/model_features.py
+      hash: md5
+      md5: 4343e072e1276118deadaaddd11e67d4
+      size: 2151
+    outs:
+    - path: ../feature_store/data/customer_features.parquet
+      hash: md5
+      md5: df599e90c35867aced5f458b0a3d339b
+      size: 6898823
